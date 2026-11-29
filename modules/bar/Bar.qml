@@ -7,7 +7,7 @@ import "../../config.js" as Config
 PanelWindow {
 	id: bar
 
-	implicitHeight: Config.bar.height
+	implicitHeight: Config.bar.height + Config.global.borderWidth
 	color: "transparent"
 
     anchors {
@@ -33,6 +33,7 @@ PanelWindow {
 			anchors.fill: parent
 			anchors.leftMargin: 10
 			anchors.rightMargin: 12
+			anchors.bottomMargin: Config.global.borderWidth
 
 			Item {
 				Layout.fillWidth: true
