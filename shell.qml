@@ -24,4 +24,5 @@ ShellRoot {
 	NotificationService {}
 	VolumeOSD {}
 	Polkit {}
+	LockScreen {}
 }
