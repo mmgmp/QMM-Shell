@@ -80,11 +80,12 @@ Scope {
 		            color: Config.colors.background
 				    radius: 10
 		            border.width: Config.global.borderWidth
+					border.color: Config.colors.border
 
 					Column {
 			            anchors.horizontalCenter: parent.horizontalCenter
 						anchors.verticalCenter: parent.verticalCenter
-						spacing: 20
+						spacing: 35
 
 						// Usuario
 						Text {
