@@ -4,6 +4,8 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pam
 
+import "../config.js" as Config
+
 Scope {
     id: root
     property string buffer: ""
@@ -13,6 +15,11 @@ Scope {
     IpcHandler {
         target: "lock"
         function lock(): void { sessionLock.locked = true }
+    }
+
+	SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
     }
 
     PamContext {
@@ -40,32 +47,79 @@ Scope {
                 fillMode: Image.PreserveAspectCrop
             }
 
-            Rectangle {
-                anchors.centerIn: parent
-                width: 320
-                height: 52
-                radius: 12
-                color: "#99000000"
-                border.width: 2
-                border.color: root.failed ? "#f38ba8" : "#80ffffff"
+			Column {
+				anchors.centerIn: parent
+                spacing: 50
 
-                TextInput {
-                    anchors.fill: parent
-                    anchors.margins: 14
-                    verticalAlignment: TextInput.AlignVCenter
-                    horizontalAlignment: TextInput.AlignHCenter
-                    echoMode: TextInput.Password
-                    color: "white"
-                    font.pixelSize: 20
-                    focus: true
-                    enabled: !pam.active
+				// Reloj
+				Item {
+					anchors.horizontalCenter: parent.horizontalCenter
+					width: clockText.width
+				    height: clockText.height
 
-                    text: root.buffer
-                    onTextEdited: { root.buffer = text; root.failed = false }
-                    onAccepted: if (root.buffer !== "" && !pam.active) pam.start()
-                    Component.onCompleted: forceActiveFocus()
-                }
-            }
+				    // Sombra
+				    Text {
+				        x: 3
+				        y: 3
+				        text: clockText.text
+				        color: "#99000000"
+				        font: clockText.font
+				    }
+
+					Text {
+						id: clockText
+					    text: Qt.formatDateTime(clock.date, "hh:mm")
+					    color: "white"
+				        font.pixelSize: 96
+					}
+				}
+
+				Rectangle {
+					width: 400
+	                height: 180
+		            color: Config.colors.background
+				    radius: 10
+		            border.width: Config.global.borderWidth
+
+					Column {
+			            anchors.horizontalCenter: parent.horizontalCenter
+						anchors.verticalCenter: parent.verticalCenter
+						spacing: 20
+
+						// Usuario
+						Text {
+				            anchors.horizontalCenter: parent.horizontalLeft
+				            text: Quickshell.env("USER")
+				            color: "white"
+				            font.pixelSize: 22
+				        }
+
+						Rectangle {
+							width: 320
+			                height: 45
+							color: Config.colors.background
+					        border.color: root.failed ? "#f38ba8" : Config.colors.border
+
+							TextInput {
+						        anchors.fill: parent
+							    anchors.margins: 10
+								verticalAlignment: TextInput.AlignVCenter
+			                    horizontalAlignment: TextInput.AlignHLeft
+					            echoMode: TextInput.Password
+							    color: "white"
+				                font.pixelSize: 20
+					            focus: true
+							    enabled: !pam.active
+
+							    text: root.buffer
+								    onTextEdited: { root.buffer = text; root.failed = false }
+								    onAccepted: if (root.buffer !== "" && !pam.active) pam.start()
+							        Component.onCompleted: forceActiveFocus()
+							}
+						}
+					}
+				}
+			}
         }
     }
 }
