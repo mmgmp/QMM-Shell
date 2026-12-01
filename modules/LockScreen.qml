@@ -70,7 +70,12 @@ Scope {
 						id: clockText
 					    text: Qt.formatDateTime(clock.date, "hh:mm")
 					    color: "white"
-				        font.pixelSize: 96
+
+						font {
+							pointSize: 85
+							bold: true
+							family: Config.global.fontFamily
+						}
 					}
 				}
 
@@ -78,7 +83,7 @@ Scope {
 					width: 400
 	                height: 180
 		            color: Config.colors.background
-				    radius: 10
+				    radius: Config.global.borderRadius
 		            border.width: Config.global.borderWidth
 					border.color: Config.colors.border
 
@@ -90,17 +95,29 @@ Scope {
 						// Usuario
 						Text {
 				            anchors.horizontalCenter: parent.horizontalLeft
-				            text: Quickshell.env("USER")
 				            color: "white"
-				            font.pixelSize: 22
-				        }
+
+							text: {
+								const u = Quickshell.env("USER")
+						        return u.charAt(0).toUpperCase() + u.slice(1)
+						    }
+
+							font {
+								pointSize: 18
+								bold: true
+								family: Config.global.fontFamily
+							}
+						}
 
 						Rectangle {
 							width: 320
 			                height: 45
-							color: Config.colors.background
+							color: Config.colors.border
+						    radius: Config.global.borderRadius
+							border.width: Config.global.borderWidth
 					        border.color: root.failed ? "#f38ba8" : Config.colors.border
 
+							// Caracteres escritos
 							TextInput {
 						        anchors.fill: parent
 							    anchors.margins: 10
@@ -108,9 +125,13 @@ Scope {
 			                    horizontalAlignment: TextInput.AlignHLeft
 					            echoMode: TextInput.Password
 							    color: "white"
-				                font.pixelSize: 20
 					            focus: true
 							    enabled: !pam.active
+
+								font {
+									pointSize: 15
+									family: Config.global.fontFamily
+								}
 
 							    text: root.buffer
 								    onTextEdited: { root.buffer = text; root.failed = false }
