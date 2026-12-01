@@ -79,22 +79,23 @@ Scope {
 					}
 				}
 
+				// Rectángulo principal
 				Rectangle {
-					width: 400
-	                height: 180
+					width: content.implicitWidth + 60
+					height: content.implicitHeight + 60
 		            color: Config.colors.background
 				    radius: Config.global.borderRadius
 		            border.width: Config.global.borderWidth
 					border.color: Config.colors.border
 
 					Column {
-			            anchors.horizontalCenter: parent.horizontalCenter
-						anchors.verticalCenter: parent.verticalCenter
+						id: content
+						anchors.centerIn: parent
 						spacing: 35
 
 						// Usuario
 						Text {
-				            anchors.horizontalCenter: parent.horizontalLeft
+							anchors.left: parent.left
 				            color: "white"
 
 							text: {
@@ -122,7 +123,7 @@ Scope {
 						        anchors.fill: parent
 							    anchors.margins: 10
 								verticalAlignment: TextInput.AlignVCenter
-			                    horizontalAlignment: TextInput.AlignHLeft
+								horizontalAlignment: TextInput.AlignLeft
 					            echoMode: TextInput.Password
 							    color: "white"
 					            focus: true
