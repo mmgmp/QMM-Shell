@@ -17,5 +17,5 @@ Text {
 		family: Config.global.fontFamily
 	}
 
-	text: Qt.formatDateTime(clock.date, "d MMM HH:mm")
+	text: clock.date.toLocaleString(Qt.locale(), "d MMM HH:mm")
 }
