@@ -29,47 +29,29 @@ PanelWindow {
 		}
 
 		RowLayout {
-
 			anchors.fill: parent
 			anchors.leftMargin: 10
 			anchors.rightMargin: 12
 			anchors.bottomMargin: Config.global.borderWidth
 
-			Item {
-				Layout.fillWidth: true
-
-				NiriWorkspaces {
-				    anchors.left: parent.left
-			        anchors.verticalCenter: parent.verticalCenter
-			        output: bar.screen ? bar.screen.name : ""
-			    }
+			NiriWorkspaces {
+				anchors.left: parent.left
+				output: bar.screen ? bar.screen.name : ""
 			}
 
-
-			Item {
-				Layout.fillWidth: true
-
-				Clock {
-					anchors.centerIn: parent
-				}
+			Clock {
+				anchors.centerIn: parent
 			}
 
+			RowLayout  {
+				anchors.right: parent.right
+				spacing: 15
 
-			Item {
-				Layout.fillWidth: true
+				Tray {}
 
-				Row  {
-					anchors.right: parent.right
-					anchors.verticalCenter: parent.verticalCenter
-					spacing: 15
+				Volume {}
 
-					Tray {}
-
-					Volume {}
-
-					IdleInhibitor {}
-
-				}
+				IdleInhibitor {}
 			}
 		}
 	}
