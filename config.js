@@ -17,6 +17,7 @@ const global = {
 const bar = {
 	height: 32,
 	fontSize: 12,
+	iconSize: 18,
 }
 
 const notifications = {

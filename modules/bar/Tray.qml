@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 
+import "../../config.js" as Config
+
 Row {
 	id: root
 	spacing: 15
@@ -13,8 +15,8 @@ Row {
 			id: trayItem
 			required property var modelData
 
-			width: 16
-			height: 16
+			width: Config.bar.iconSize
+			height: Config.bar.iconSize
 
 			// Ocultar entradas sin icono o en estado Passive (udiskie en modo auto)
 			visible: modelData.icon !== "" && modelData.status !== Status.Passive
@@ -22,7 +24,7 @@ Row {
 			Image {
 				anchors.fill: parent
 				source: trayItem.modelData.icon
-				sourceSize: Qt.size(32, 32)
+				sourceSize: Qt.size(trayItem.width * 2, trayItem.height * 2)
 				smooth: true
 				fillMode: Image.PreserveAspectFit
 			}
