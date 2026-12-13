@@ -113,6 +113,7 @@ Scope {
 						Rectangle {
 							width: 320
 			                height: 45
+							clip: true
 							color: Config.colors.border
 						    radius: Config.global.borderRadius
 							border.width: Config.global.borderWidth
@@ -130,7 +131,7 @@ Scope {
 							    enabled: !pam.active
 
 								font {
-									pointSize: 15
+									pointSize: 13
 									family: Config.global.fontFamily
 								}
 
