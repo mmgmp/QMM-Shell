@@ -104,7 +104,7 @@ Scope {
 						    }
 
 							font {
-								pointSize: 18
+								pointSize: 16
 								bold: true
 								family: Config.global.fontFamily
 							}
